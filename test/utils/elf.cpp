@@ -148,6 +148,32 @@ TEST(elf64, symbols) {
     EXPECT_EQ(func_c->size, 22);
 }
 
+TEST(elf32, thumb_symbols) {
+    mwr::elf reader(get_resource_path("thumb.elf"));
+
+    EXPECT_TRUE(reader.is_little_endian());
+    EXPECT_TRUE(reader.is_32bit());
+    EXPECT_EQ(reader.machine(), mwr::elf::ARM);
+    EXPECT_EQ(reader.entry(), 0x8011);
+
+    const mwr::elf::symbol* func_c = reader.find_symbol("func_c");
+    ASSERT_TRUE(func_c);
+    EXPECT_EQ(func_c->kind, mwr::elf::KIND_FUNC);
+    EXPECT_EQ(func_c->virt, 0x8000);
+    EXPECT_EQ(func_c->phys, 0x8000);
+    EXPECT_EQ(func_c->size, 14);
+
+    const mwr::elf::symbol* start = reader.find_symbol("_start");
+    ASSERT_TRUE(start);
+    EXPECT_EQ(start->kind, mwr::elf::KIND_FUNC);
+    EXPECT_EQ(start->virt, 0x8010);
+
+    const mwr::elf::symbol* global_a = reader.find_symbol("global_a");
+    ASSERT_TRUE(global_a);
+    EXPECT_EQ(global_a->kind, mwr::elf::KIND_OBJECT);
+    EXPECT_EQ(global_a->virt, 0x18028);
+}
+
 TEST(elf, invalid) {
     EXPECT_THROW(mwr::elf(get_resource_path("sample.srec")), mwr::report);
     EXPECT_THROW(mwr::elf(get_resource_path("nothing.elf")), mwr::report);

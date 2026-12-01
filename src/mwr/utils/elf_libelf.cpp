@@ -219,8 +219,11 @@ elf::elf(const string& path):
 
     elf_end(elf);
 
-    for (auto& sym : m_symbols)
+    for (auto& sym : m_symbols) {
+        if (m_machine == ARM && sym.kind == KIND_FUNC)
+            sym.virt &= ~1ull;
         sym.phys = to_phys(sym.virt);
+    }
 }
 
 elf::~elf() {
