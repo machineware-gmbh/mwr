@@ -150,6 +150,7 @@ public:
         attr.c_lflag &= ~ECHONL;
         attr.c_lflag &= ~ECHO;
         attr.c_lflag &= ~ISIG;
+        attr.c_iflag &= ~ICRNL;
         attr.c_cc[VMIN] = 1;
         attr.c_cc[VTIME] = 0;
 #endif
