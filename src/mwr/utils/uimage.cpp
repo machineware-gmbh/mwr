@@ -60,7 +60,9 @@ size_t uimage::read(u8* dest, size_t size, size_t offset) {
     const size_t header_size = 0x40;
     m_file.seekg(offset + header_size, std::ios::beg);
     m_file.read((char*)dest, size);
-    return m_file.gcount();
+    size_t n = m_file.gcount();
+    m_file.clear();
+    return n;
 }
 
 u8 uimage::read8() {
